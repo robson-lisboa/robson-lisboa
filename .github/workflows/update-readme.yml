@@ -19,8 +19,8 @@ jobs:
         uses: richardtop/repo-list-generator@master
         with:
           username: 'robson-lisboa'
-          # Especifica os repositórios exatos mostrados na imagem image_82d295.png para forçar a exibição
-          repos: 'marmitex_da_rosa,UNOPAR_CI_CD,rejane'
+          # Repositórios selecionados para destacar no portfólio
+          repos: 'devpilot-ia,analise-sql-python,FINANCE-IA,totvs-data-pipeline'
 
       - name: Commit e Push das alterações
         run: |
