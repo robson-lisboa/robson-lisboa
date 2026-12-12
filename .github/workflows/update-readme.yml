@@ -2,30 +2,108 @@ name: Atualizar README dos Projetos
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # Roda automaticamente todo dia à meia-noite
-  workflow_dispatch:     # Permite rodar manualmente pela aba Actions
+    # 00:00 no horário de Brasília (UTC-3)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update-readme:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write    # Permissão necessária para o bot alterar o README e fazer o commit
-
     steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v3
+      - name: Baixar repositório do perfil
+        uses: actions/checkout@v4
 
-      - name: Gerar lista de repositórios
-        uses: richardtop/repo-list-generator@master
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
-          username: 'robson-lisboa'
-          # Repositórios selecionados para destacar no portfólio
-          repos: 'devpilot-ia,analise-sql-python,FINANCE-IA,totvs-data-pipeline'
+          python-version: '3.x'
 
-      - name: Commit e Push das alterações
+      - name: Gerar lista dos projetos pela API oficial do GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          owner = "robson-lisboa"
+          selected = [
+              "devpilot-ia",
+              "analise-sql-python",
+              "FINANCE-IA",
+              "totvs-data-pipeline",
+          ]
+
+          def get_repo(name):
+              url = f"https://api.github.com/repos/{owner}/{name}"
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "User-Agent": "robson-lisboa-profile-readme",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          projects = []
+          missing = []
+          for name in selected:
+              try:
+                  repo = get_repo(name)
+                  description = repo.get("description") or "Repositório de projetos e estudos."
+                  language = repo.get("language") or "Em desenvolvimento"
+                  projects.append(
+                      f"### [{repo['name']}]({repo['html_url']})\n"
+                      f"{description}\n\n"
+                      f"**Tecnologia principal:** {language} · "
+                      f"**Stars:** {repo['stargazers_count']}\n"
+                  )
+              except urllib.error.HTTPError as error:
+                  if error.code == 404:
+                      missing.append(name)
+                  else:
+                      raise
+
+          if missing:
+              raise SystemExit("Repositórios não encontrados: " + ", ".join(missing))
+
+          readme_path = Path("README.md")
+          content = readme_path.read_text(encoding="utf-8")
+          start_marker = "<!-- repo-list-start -->"
+          end_marker = "<!-- repo-list-end -->"
+
+          if content.count(start_marker) != 1 or content.count(end_marker) != 1:
+              raise SystemExit("Os marcadores da lista de projetos estão ausentes ou duplicados.")
+
+          start = content.index(start_marker) + len(start_marker)
+          end = content.index(end_marker)
+          if end < start:
+              raise SystemExit("A ordem dos marcadores da lista de projetos está incorreta.")
+
+          generated = "\n\n" + "\n".join(projects) + "\n"
+          updated = content[:start] + generated + content[end:]
+          readme_path.write_text(updated, encoding="utf-8")
+          print(f"README atualizado com {len(projects)} projetos validados.")
+          PY
+
+      - name: Validar e publicar alterações
+        run: |
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          # Só faz o commit se houver alguma mudança real na lista para evitar erros
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: lista de repositórios atualizada" && git push)
+          if git diff --cached --quiet; then
+            echo "O README já está atualizado."
+          else
+            git commit -m "docs: atualizar projetos do perfil"
+            git push
+          fi
