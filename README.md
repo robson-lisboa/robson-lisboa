@@ -2,7 +2,7 @@
 
 ## Engenharia de Software | Python | SQL | Análise de Dados | Automação
 
-Estudante de Engenharia de Software, com experiência profissional na indústria farmacêutica e interesse em aplicar tecnologia para melhorar processos, organizar dados e automatizar atividades.
+Formado em Engenharia de Software, com experiência profissional na indústria farmacêutica e interesse em aplicar tecnologia para melhorar processos, organizar dados e automatizar atividades.
 
 Atualmente estou desenvolvendo conhecimentos em **Python, SQL, análise de dados e automação**, por meio de estudos e projetos práticos publicados neste GitHub.
 
@@ -11,10 +11,10 @@ Atualmente estou desenvolvendo conhecimentos em **Python, SQL, análise de dados
 ## Sobre mim
 
 - Experiência profissional em ambiente industrial e processos produtivos.
-- Estudante de Engenharia de Software — Anhanguera.
+- Formação em Engenharia de Software — Anhanguera.
 - Formação técnica em Projetos Mecânicos.
 - Interesse em análise de dados, automação de processos, Python, SQL e integração de sistemas.
-- Busco oportunidades para unir minha experiência industrial ao desenvolvimento de soluções tecnológicas.
+- Gosto de unir minha experiência industrial ao desenvolvimento de soluções tecnológicas.
 
 ## Tecnologias e ferramentas em estudo e aplicação
 
@@ -59,12 +59,12 @@ Pipeline de dados e estudos de ETL com Python e ferramentas de análise.
 
 ## Formação
 
-- **Engenharia de Software** — Anhanguera (em andamento; previsão de conclusão: dezembro de 2026).
+- **Engenharia de Software** — Anhanguera (concluída em dezembro de 2026).
 - **Técnico em Projetos Mecânicos** — Etec Presidente Vargas (2012–2014).
 
-## Objetivo profissional
+## Áreas de interesse
 
-Desenvolver minha carreira em Tecnologia, com foco em Análise de Dados, Automação e soluções que conectem tecnologia e processos industriais.
+Análise de Dados, Automação e soluções que conectem tecnologia e processos industriais.
 
 ## Contato
 
