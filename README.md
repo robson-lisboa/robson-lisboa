@@ -60,7 +60,7 @@ Pipeline de dados e estudos de ETL com Python e ferramentas de análise.
 ## Formação
 
 - **Engenharia de Software** — Anhanguera (concluída em dezembro de 2026).
-- **Técnico em Projetos Mecânicos** — Etec Presidente Vargas (2012–2014).
+- **Técnico em Projetos Mecânicos** — Etec Presidente Vargas (2012–2013, concluído em dezembro de 2013).
 
 ## Áreas de interesse
 
